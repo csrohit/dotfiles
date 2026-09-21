@@ -83,3 +83,10 @@ vim.o.completeopt = "menu,menuone,noselect"
 
 -- NOTE: You should make sure your terminal supports this
 vim.o.termguicolors = true
+
+-- Keep cursor centered vertically
+vim.o.scrolloff = 8
+vim.o.sidescrolloff = 8
+
+-- Live preview for substitutions
+vim.o.inccommand = "nosplit"

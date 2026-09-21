@@ -120,9 +120,6 @@ return {
     },
 
     config = function(_, opts)
-        local lspconfig = require("lspconfig")
-        -- local util = lspconfig.util
-
         local capabilities = vim.tbl_deep_extend(
             'force',
             {},
@@ -180,16 +177,13 @@ return {
 
         vim.lsp.config('cmake', {
             on_attach = on_attach,
-            cmd = { "cmake-language-server" }, -- command to start the server; ensure it's in your PATH
-            filetypes = { "cmake" },           -- recognizes *.cmake and CMakeLists.txt files
-            root_dir = lspconfig.util.root_pattern("CMakeLists.txt", ".git", "build", "cmake"),
-            -- root_dir determines the project root by detecting any of these files/directories upward from the opened file
-
+            cmd = { "cmake-language-server" },
+            filetypes = { "cmake" },
+            root_markers = { "CMakeLists.txt", "build", "cmake", ".git" },
             init_options = {
-                buildDirectory = "build", -- relative build directory for CMake's file API (adjust to your project)
+                buildDirectory = "build",
             },
-
-            single_file_support = true, -- enable for single cmake files outside a project root
+            single_file_support = true,
         })
 
         -- python-language-server (pyright) setup
@@ -223,6 +217,7 @@ return {
             },
         })
 
+        vim.lsp.enable({ 'clangd', 'lua_ls', 'cmake', 'pyright', 'rust_analyzer' })
 
         -- Minimal support for method event handling
         local supports_method = {}

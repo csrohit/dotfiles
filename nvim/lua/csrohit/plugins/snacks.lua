@@ -79,7 +79,6 @@ return {
         { "<leader>,",       function() Snacks.picker.buffers() end,                                                                      desc = "Buffers" },
         { "<leader>/",       function() Snacks.picker.grep() end,                                                                         desc = "Grep" },
         { "<leader>:",       function() Snacks.picker.commands() end,                                                                     desc = "Commands" },
-        { "<leader>n",       function() Snacks.picker.notifications() end,                                                                desc = "Notification History" },
         { "<leader>e",       function() Snacks.explorer() end,                                                                            desc = "File Explorer" },
         -- find
         { "<leader>fb",      function() Snacks.picker.buffers() end,                                                                      desc = "Buffers" },
@@ -105,7 +104,6 @@ return {
         { '<leader>s"',      function() Snacks.picker.registers() end,                                                                    desc = "Registers" },
         { '<leader>s/',      function() Snacks.picker.search_history() end,                                                               desc = "Search History" },
         { "<leader>sa",      function() Snacks.picker.autocmds() end,                                                                     desc = "Autocmds" },
-        { "<leader>sb",      function() Snacks.picker.lines() end,                                                                        desc = "Buffer Lines" },
         { "<leader>sc",      function() Snacks.picker.command_history() end,                                                              desc = "Command History" },
         { "<leader>sD",      function() Snacks.picker.diagnostics() end,                                                                  desc = "Diagnostics" },
         { "<leader>sd",      function() Snacks.picker.diagnostics_buffer() end,                                                           desc = "Buffer Diagnostics" },
@@ -188,7 +186,7 @@ return {
                 Snacks.toggle.line_number():map("<leader>tl")
                 Snacks.toggle.option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 })
                     :map("<leader>tc")
-                -- Snacks.toggle.teesitter():map("<leader>uT")
+                Snacks.toggle.treesitter():map("<leader>uT")
                 Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map(
                     "<leader>tm")
                 Snacks.toggle({

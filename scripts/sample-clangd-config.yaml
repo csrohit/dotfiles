@@ -1,0 +1,22 @@
+# Place this file as .clangd in your project root on Mac.
+# It tells clangd to tolerate missing system headers from the Docker toolchain
+# and use the local compiler for builtin includes instead.
+
+CompileFlags:
+  # Remove flags that reference Docker-only paths
+  Remove:
+    - --sysroot=*
+    - -isysroot
+    - --gcc-toolchain=*
+
+  # Add local Mac SDK include path (adjust if needed)
+  Add:
+    - -Wno-unknown-warning-option
+
+  # Use the compilation database in the project root
+  CompilationDatabase: .
+
+Diagnostics:
+  # Suppress errors from missing Docker-only system headers
+  Suppress:
+    - pp_file_not_found

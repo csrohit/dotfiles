@@ -1,16 +1,15 @@
 return {
     "nvim-lualine/lualine.nvim",
-    dependencies = { 
+    dependencies = {
         "nvim-tree/nvim-web-devicons",
         "stevearc/aerial.nvim",
     },
     event = "VeryLazy",
     opts = function()
         local icons = require("csrohit.icons")
-        local snacks = require("snacks")
 
         -- --- CONFIGURATION ---
-        local BUFFER_SECTION_WIDTH = "45%" 
+        local BUFFER_SECTION_WIDTH = "45%"
         -- ---------------------
 
         -- THEME FIX: Transparent Middle
@@ -18,24 +17,6 @@ return {
         for _, mode in pairs({ "normal", "insert", "visual", "replace", "command", "inactive" }) do
             if custom_theme[mode] and custom_theme[mode].c then
                 custom_theme[mode].c.bg = "NONE"
-            end
-        end
-
-        -- Helper: Custom Buffer Formatter
-        local function buffer_format(name, context)
-            local bufnr = context.bufnr
-            local current_buf = vim.api.nvim_get_current_buf()
-            
-            -- Safety check
-            if not name then return "" end
-
-            -- If it's the ACTIVE buffer
-            if bufnr == current_buf then
-                -- Show relative path, truncated (e.g., l/c/p/lualine.lua)
-                return vim.fn.pathshorten(name)
-            else
-                -- If INACTIVE, show only the filename (e.g., lualine.lua)
-                return vim.fs.basename(name)
             end
         end
 
@@ -57,15 +38,15 @@ return {
                 theme = custom_theme,
                 globalstatus = true,
                 disabled_filetypes = { statusline = { "dashboard", "alpha", "starter", "snacks_dashboard" } },
-                component_separators = { left = "", right = "" }, 
+                component_separators = { left = "", right = "" },
                 section_separators = { left = icons.separators.right, right = icons.separators.left },
             },
             sections = {
                 lualine_a = {
-                    { 
-                        "mode", 
-                        separator = { left = icons.separators.left, right = icons.separators.right }, 
-                        padding = { left = 1, right = 1 } 
+                    {
+                        "mode",
+                        separator = { left = icons.separators.left, right = icons.separators.right },
+                        padding = { left = 1, right = 1 }
                     },
                 },
                 lualine_b = {
@@ -83,13 +64,9 @@ return {
                 lualine_c = {
                     {
                         "buffers",
-                        -- CHANGED: mode 0 shows the name, allowing our fmt function to work
                         mode = 0,
-                        -- CHANGED: false gives us the relative path so we can shorten it ourselves
-                        show_filename_only = false, 
-                        max_length = vim.o.columns * (tonumber(string.match(BUFFER_SECTION_WIDTH, "%d+")) / 100), 
-                        
-                        fmt = buffer_format,
+                        show_filename_only = true,
+                        max_length = vim.o.columns * (tonumber(string.match(BUFFER_SECTION_WIDTH, "%d+")) / 100),
 
                         buffers_color = {
                             active = { fg = "#7aa2f7", gui = "bold", bg = "NONE" },
@@ -125,15 +102,15 @@ return {
                     },
                 },
                 lualine_y = {
-                    { get_lsp_clients, color = { gui = "bold" } }, 
+                    { get_lsp_clients, color = { gui = "bold" } },
                     { "searchcount", maxcount = 999, timeout = 500 },
                     { "progress", padding = { left = 1, right = 1 } },
                 },
                 lualine_z = {
-                    { 
-                        "location", 
-                        separator = { left = icons.separators.left, right = icons.separators.right }, 
-                        padding = { left = 1, right = 1 } 
+                    {
+                        "location",
+                        separator = { left = icons.separators.left, right = icons.separators.right },
+                        padding = { left = 1, right = 1 }
                     },
                 },
             },
