@@ -186,7 +186,7 @@ return {
                 Snacks.toggle.line_number():map("<leader>tl")
                 Snacks.toggle.option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 })
                     :map("<leader>tc")
-                Snacks.toggle.treesitter():map("<leader>uT")
+                Snacks.toggle.treesitter():map("<leader>tT")
                 Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map(
                     "<leader>tm")
                 Snacks.toggle({
@@ -199,8 +199,9 @@ return {
                     end,
                 }):map("<leader>tb")
 
-                Snacks.toggle.inlay_hints():map("<leader>uh")
+                Snacks.toggle.inlay_hints():map("<leader>th")
                 Snacks.toggle.indent():map("<leader>ti")
+                Snacks.toggle.scroll():map("<leader>tS")
                 Snacks.toggle({
                     name = "Git Blame",
                     get = function()
