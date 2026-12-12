@@ -1,5 +1,3 @@
-
-
 --File: lua/csrohit/plugins/lsp/mason-lspconfig.lua
 
 return {
@@ -7,9 +5,11 @@ return {
     dependencies = { 'williamboman/mason.nvim' },
     opts = {
         ensure_installed = {
-            "clangd",
             "lua_ls",
         },
-        automatic_installation = true,
+        automatic_installation =
+        {
+            exclude = { "clangd" },
+        },
     },
 }
