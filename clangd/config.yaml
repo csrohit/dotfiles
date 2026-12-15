@@ -1,4 +1,4 @@
 Index:
     Background: Skip
 CompileFlags:
-  Add: [-resource-dir=/usr/lib/clang/21]
+  Add: [-resource-dir=/usr/lib/clang/23]
